@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve exact bytes for SHA-256 verified branding overlay on all runners.
+/overlay/** -text
