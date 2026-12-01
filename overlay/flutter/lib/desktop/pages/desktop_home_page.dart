@@ -51,6 +51,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   Timer? _updateTimer;
   bool isCardClosed = false;
   bool _technicianMode = false;
+  bool _showPassword = false;
 
   final RxBool _editHover = false.obs;
   final RxBool _block = false.obs;
@@ -92,20 +93,26 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       else
         Align(alignment: Alignment.center, child: loadLogo()),
       buildTip(context),
-      if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (!isOutgoingOnly) (isWindows ? _connectionCard(context, buildIDBoard(context)) : buildIDBoard(context)),
+      if (!isOutgoingOnly) (isWindows ? _connectionCard(context, buildPasswordBoard(context)) : buildPasswordBoard(context)),
       if (isWindows && !isOutgoingOnly)
         Padding(
-          padding: const EdgeInsets.fromLTRB(18, 4, 18, 10),
-          child: OutlinedButton.icon(
-            onPressed: () {
-              final id = gFFI.serverModel.serverId.text;
-              Clipboard.setData(ClipboardData(text: id));
-              showToast(translate("Copied"));
-            },
-            icon: const Icon(Icons.copy, size: 16),
-            label: const Text("Copy connection ID"),
-          ),
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            DtAction(icon: Icons.copy, label: 'Copy connection ID', primary: true,
+              onPressed: () { final id = gFFI.serverModel.serverId.text; if (id.isNotEmpty && id != translate('Generating ...')) { Clipboard.setData(ClipboardData(text: id)); showToast(translate('Copied')); } }),
+            const SizedBox(height: 8),
+            Consumer<ServerModel>(builder: (context, model, _) {
+              final click = model.approveMode == 'click';
+              return DtCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [Icon(click ? Icons.verified_user_outlined : Icons.info_outline, color: dtAccent(context), size: 18), const SizedBox(width: 7), Expanded(child: Text(click ? 'Click approval enabled' : 'Check approval settings', style: TextStyle(color: dtText(context), fontWeight: FontWeight.w700, fontSize: 12)))]),
+                const SizedBox(height: 7),
+                Text(click ? 'Incoming sessions use click approval.' : 'Password-based access may be enabled. For one-time help, choose click approval in Security.', style: TextStyle(color: dtMuted(context), fontSize: 12, height: 1.35)),
+                const SizedBox(height: 8),
+                if (!bind.isDisableSettings()) DtAction(icon: Icons.settings_outlined, label: 'Security settings', onPressed: () => DesktopSettingPage.switch2page(SettingsTabKey.safety)),
+              ]));
+            }),
+          ]),
         ),
       FutureBuilder<Widget>(
         future: Future.value(
@@ -145,7 +152,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       value: gFFI.serverModel,
       child: Container(
         width: isIncomingOnly ? 280.0 : (isWindows ? 280.0 : 200.0),
-        color: Theme.of(context).colorScheme.background,
+        color: isWindows ? dtCanvas(context) : Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
             Column(
@@ -201,18 +208,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         child: const ConnectionPage(),
       );
     }
-    return Column(
+    return Container(color: dtCanvas(context), child: Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
           child: Row(
             children: [
               Expanded(child: Text(_technicianMode ? 'Technician workspace' : 'Customer support',
-                style: Theme.of(context).textTheme.titleSmall)),
-              TextButton.icon(
-                onPressed: () => setState(() => _technicianMode = !_technicianMode),
-                icon: Icon(_technicianMode ? Icons.support_agent : Icons.computer, size: 17),
-                label: Text(_technicianMode ? 'Customer' : 'Technician'),
+                style: TextStyle(color: dtText(context), fontSize: 16, fontWeight: FontWeight.w700))),
+              DtAction(
+                onPressed: () => setState(() { _technicianMode = !_technicianMode; _showPassword = false; }),
+                icon: _technicianMode ? Icons.support_agent : Icons.computer,
+                label: _technicianMode ? 'Customer view' : 'Technician view',
               ),
             ],
           ),
@@ -224,20 +231,25 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               DapperTechSupportPanel(
                 openAccessSettings: () => DesktopSettingPage.switch2page(SettingsTabKey.safety),
                 openTechnician: () => setState(() => _technicianMode = true),
-                status: const OnlineStatusWidget(),
+                status: const OnlineStatusWidget(compactBrand: true),
               ),
-              const ConnectionPage(),
+              const ConnectionPage(branded: true),
             ],
           ),
         ),
       ],
-    );
+    ));
   }
+
+  Widget _connectionCard(BuildContext context, Widget child) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 3, 12, 6),
+    child: DtCard(padding: const EdgeInsets.symmetric(vertical: 7), child: child),
+  );
 
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
     return Container(
-      margin: const EdgeInsets.only(left: 20, right: 11),
+      margin: const EdgeInsets.only(left: 12, right: 8),
       height: 57,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -260,7 +272,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          translate("ID"),
+                          isWindows ? "Connection ID" : translate("ID"),
                           style: TextStyle(
                               fontSize: 14,
                               color: Theme.of(context)
@@ -344,7 +356,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
-      margin: EdgeInsets.only(left: 20.0, right: 16, top: 13, bottom: 13),
+      margin: EdgeInsets.only(left: 12.0, right: 8, top: 3, bottom: 3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
@@ -361,7 +373,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AutoSizeText(
-                    translate("One-time Password"),
+                    isWindows && model.approveMode == 'click' ? "Password not required" : translate("One-time Password"),
                     style: TextStyle(
                         fontSize: 14, color: textColor?.withOpacity(0.5)),
                     maxLines: 1,
@@ -380,6 +392,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           child: TextFormField(
                             controller: model.serverPasswd,
                             readOnly: true,
+                            obscureText: isWindows && showOneTime && !_showPassword,
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               contentPadding:
@@ -389,6 +402,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           ).workaroundFreezeLinuxMint(),
                         ),
                       ),
+                      if (isWindows && showOneTime)
+                        IconButton(tooltip: _showPassword ? 'Hide password' : 'Reveal password', iconSize: 17, constraints: const BoxConstraints(minWidth: 25, minHeight: 32), padding: EdgeInsets.zero, color: dtAccent(context), icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined), onPressed: () => setState(() => _showPassword = !_showPassword)),
+                      if (isWindows && showOneTime)
+                        IconButton(tooltip: 'Copy one-time password privately', iconSize: 17, constraints: const BoxConstraints(minWidth: 25, minHeight: 32), padding: EdgeInsets.zero, color: dtAccent(context), icon: const Icon(Icons.copy), onPressed: () {
+                          final password = model.serverPasswd.text;
+                          if (password.isNotEmpty && password != '-') { Clipboard.setData(ClipboardData(text: password)); showToast(translate('Copied')); }
+                        }),
                       if (showOneTime)
                         AnimatedRotationWidget(
                           onPressed: () => bind.mainUpdateTemporaryPassword(),
@@ -400,13 +420,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   Icons.refresh,
                                   color: refreshHover.value
                                       ? textColor
-                                      : Color(0xFFDDDDDD),
+                                      : (isWindows ? dtMuted(context) : Color(0xFFDDDDDD)),
                                   size: 22,
                                 ))),
                           ),
                           onHover: (value) => refreshHover.value = value,
                         ).marginOnly(right: 8, top: 4),
-                      if (!bind.isDisableSettings())
+                      if (!isWindows && !bind.isDisableSettings())
                         InkWell(
                           child: Tooltip(
                             message: translate('Change Password'),
@@ -415,7 +435,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                 Icons.edit,
                                 color: editHover.value
                                     ? textColor
-                                    : Color(0xFFDDDDDD),
+                                    : (isWindows ? dtMuted(context) : Color(0xFFDDDDDD)),
                                 size: 22,
                               ).marginOnly(right: 8, top: 4),
                             ),
@@ -477,7 +497,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   Widget buildHelpCards(String updateUrl) {
-    if (!bind.isCustomClient() &&
+    if (!isWindows && !bind.isCustomClient() &&
         updateUrl.isNotEmpty &&
         !isCardClosed &&
         bind.mainUriPrefixSync().contains('rustdesk')) {
@@ -508,22 +528,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     }
 
     if (isWindows && !bind.isDisableInstallation()) {
-      // DapperTech customer view is designed for portable, attended support.
-      if (!_technicianMode) return const SizedBox.shrink();
+      // Portable support can be limited by UAC. Keep the information visible,
+      // but do not promote installation or offer an upstream auto-update here.
       if (!bind.mainIsInstalled()) {
-        return buildInstallCard(
-            "", bind.isOutgoingOnly() ? "" : "install_tip", "Install",
-            () async {
-          await rustDeskWinManager.closeAllSubWindows();
-          bind.mainGotoInstall();
-        });
-      } else if (bind.mainIsInstalledLowerVersion()) {
-        return buildInstallCard(
-            "Status", "Your installation is lower version.", "Click to upgrade",
-            () async {
-          await rustDeskWinManager.closeAllSubWindows();
-          bind.mainUpdateMe();
-        });
+        return Padding(padding: const EdgeInsets.fromLTRB(12, 0, 12, 12), child: DtCard(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.info_outline, size: 17, color: dtAccent(context)), const SizedBox(width: 7), Expanded(child: Text('Portable mode: Windows may prevent control of administrator prompts. Ask the person at the computer to handle those prompts locally.', style: TextStyle(color: dtMuted(context), fontSize: 11, height: 1.35))),
+        ])));
       }
     } else if (isMacOS) {
       final isOutgoingOnly = bind.isOutgoingOnly();

@@ -1,31 +1,82 @@
-DAPPERTECH CONNECT 0.1 — WINDOWS BUILD PREVIEW
-================================================
-This package contains the customized source overlay and a manual GitHub Actions build. It is not a compiled executable. No Windows build or connection has been run in this environment.
+DAPPERTECH CONNECT 0.2 — CUSTOMER & TECHNICIAN WORKSPACE UPDATE
+==============================================================
+This is the complete replacement build kit for the existing DapperTech-Connect
+GitHub repository. It is NOT a compiled EXE. 0.1 was built and tested by the
+owner; 0.2 still needs a Windows build and functional testing.
 
-BUILD WITHOUT INSTALLING RUST OR FLUTTER ON YOUR PC
-1. Create a new PUBLIC GitHub repository named DapperTech-Connect (public repositories normally have free standard hosted-runner minutes; review GitHub limits). Do not include any private business files or customer information.
-2. Extract this ZIP. Open its folder and push ALL files, including the hidden .github and .gitignore, into your new repository. GitHub Desktop is a convenient way to do that. Do not upload upstream/ if you ran prepare.py locally.
-3. On GitHub, open Actions > Build DapperTech Connect (Windows x64) > Run workflow. Enable Actions if asked. The workflow is manual, not automatic; no publishing or signing credentials are needed.
-4. Open the run. If the build succeeds, download the folder artifact first, extract its ZIP, and run rustdesk.exe from the extracted folder on a clean Windows VM or spare PC. Keep all DLLs and data beside it. The portable artifact is also generated if packaging succeeds. It is unsigned.
-5. If the job fails, open the failed step and save its log. The workflow follows the supplied upstream 1.5.3 CI but is untested, and external dependency availability can change.
+UPDATE THE EXISTING REPOSITORY (DO NOT CREATE ANOTHER ONE)
+1. Close both copies of DapperTech Connect before later testing the new binary.
+2. In GitHub Desktop select DapperTech-Connect. Click Fetch origin, then Pull
+   origin if offered. This retrieves any changes made on GitHub, including the
+   previous line-ending fix. Ensure there are no unsaved local changes.
+3. Repository > Show in Explorer. Extract this ZIP elsewhere and copy ALL
+   extracted contents into that repository folder (merge folders, replace
+   matching files). Do not delete .git. Include .github and .gitattributes.
+   The repository root should contain prepare.py, overlay-manifest.json,
+   overlay/, .github/, LICENCE, .gitattributes and this file.
+4. GitHub Desktop: commit as "DapperTech Connect 0.2 workspace update" and
+   Push origin. Do not change repository visibility or add credentials.
+5. Open https://github.com/JawshuaW/DapperTech-Connect/actions, select Build
+   DapperTech Connect (Windows x64), Run workflow on main. Start a NEW run,
+   not a rerun of an old commit.
+6. After green success, download DapperTech-Connect-0.2-Portable-UNSIGNED;
+   extract the ZIP and verify the SHA256 hash before testing the EXE.
+   The folder edition is also available (keep all its DLLs and data together).
+   Keep your known-good 0.1 executable as a fallback.
 
-IMPORTANT PREVIEW LIMITS
-- Same upstream RustDesk internal identity, config and service: do NOT install alongside or over stock RustDesk. Do not use the in-place update or installer. Test on a separate clean machine or VM. Customer/technician views are NOT separate permission profiles; existing settings still apply. The stock network is not a private DapperTech network. Check current terms and capacity for business use; self-hosting may be appropriate before launch.
-- No mandatory customer approval policy is imposed by this branding patch. Before a session, review Settings > Security > Password, choose Accept sessions via click for attended support, and verify permissions. Do not enable unattended access or permanent passwords for one-time customer sessions. Native RustDesk consent and disconnect controls are unchanged. Do not request credentials until a customer has initiated support.
-- Optional virtual monitor/printer drivers and separate topmost helper from upstream release packaging are not bundled by this preview workflow; test ordinary screen sharing first. Core screen-sharing functionality should be verified, not assumed.
-- Windows SmartScreen may warn about an unsigned new executable. Do not disable security protections. Do not publish to customers before testing, reviewing licensing, and setting up a suitable connection server.
-- Preserve source availability under AGPL-3.0: keep upstream revision, submodules and modifications available and provide clear source links with the binaries. A public overlay repository plus the upstream pinned checkout reconstructs the source; also host an exact source archive including the submodule and build scripts before customer distribution. Retain original copyright and license notices. No endorsement by RustDesk is implied.
+WHAT CHANGED
+- Customer dashboard: responsive support steps, larger gradient brand panel,
+  real ready/connecting/offline/stopped network status, booking and email links,
+  HealthCheck link, concise safety instructions and About/license dialog.
+- Connection sidebar: actual native ID, private one-time password hidden by
+  default (reveal, copy and refresh), approval mode indicator, security settings.
+- Technician: native ID input and real recent/favorite/device/peer tools,
+  primary remote desktop action requests approval via the upstream API;
+  native alternative connection actions remain in the advanced dropdown.
+  Quick links and temporary local session notes (not persisted or uploaded).
+- Cleaner light/dark colors, fixed hero button contrast, larger default main
+  window on first run (fitted to work area), compact UAC information in place
+  of the large pink installation promotion. Existing saved size may remain.
+- No modified wire protocol, native authentication bypass, fake history, new
+  server credentials, automatic installation, or silent permission changes.
 
-TEST CHECKLIST
-[ ] Stock RustDesk not installed/running on the customer test machine
-[ ] Correct logo, teal theme, readable light and dark views, scroll and copy ID
-[ ] Technician workspace can connect to test customer using stock network if permitted
-[ ] Set click approval, reject request and verify no remote access
-[ ] Accept authorized request, verify display and chosen input/clipboard permissions
-[ ] Disconnect from customer connection manager and verify remote access ends
-[ ] Close app; verify service/connection state and no unwanted unattended access
-[ ] Confirm links and no customer ID/password collected by DapperTech changes
-[ ] Test portable EXE and compare SHA256, verify Microsoft security scan
+IMPORTANT LIMITS
+- This is a branding/workspace update, NOT a separate security profile or
+  private server. Current native settings still govern incoming access.
+  The technician primary action requests approval; it does NOT force other
+  clients to use click-only access. Before attended support, on the receiving
+  computer choose Settings > Security > Accept sessions via click; verify
+  permissions and do not use permanent passwords. Confirm the setting is
+  effective before starting the session. Existing RustDesk configuration may
+  be shared. Do not install over or run alongside stock RustDesk.
+- Portable mode may not control UAC/elevated windows. Ask the person at the
+  computer to handle those prompts. Do not disable UAC or other security.
+- No dedicated customer-only binary or private relay is included. Do not
+  advertise this as a verified, isolated DapperTech network. Check current
+  public relay terms/capacity for commercial use before public distribution.
+- The EXE is unsigned; don't disable antivirus/SmartScreen. Review licensing,
+  publish complete corresponding source and test before customer deployment.
+  Preserve upstream license and notices. The overlay repository reconstructs
+  the pinned upstream source with submodules and changes; host a matching
+  complete corresponding source archive with the binary for distribution.
 
-OPTIONAL LOCAL SOURCE RESTORATION
-Install Git and Python 3, then run python prepare.py from this folder. It clones the pinned upstream revision and restores the required Git submodule, checks the overlay hashes and applies them. The full Windows build is complex: the GitHub workflow is the supplied recipe, and upstream documentation is at https://rustdesk.com/docs/en/dev/build/ .
+TEST CHECKLIST (use two computers you own/control or have permission to test)
+[ ] Scan 0.2 and verify its checksum. No stock RustDesk running or installed.
+[ ] Both themes: readable buttons, sidebar, resize to 800x600 and scroll.
+[ ] ID and password are real; password masked at startup; reveal/copy/refresh.
+[ ] Status matches real network and service state; no self-hosting promotion.
+[ ] Booking, email, HealthCheck and About/source links open correctly.
+[ ] Set receiving device to click-only approval in Security settings.
+[ ] Request approval on technician side, reject, verify no remote access.
+[ ] Request again, accept, verify input and chosen permissions.
+[ ] Disconnect at receiving computer; verify access ends and cannot resume
+    without appropriate authorization. Verify close/service behavior.
+[ ] Test recent connections and notes; no customer credentials in notes.
+[ ] Check portable UAC limitations. Test on separate network before release.
+
+SOURCE RESTORATION
+Run python prepare.py in a clean build-kit directory with Git and Internet.
+It clones the pinned RustDesk 1.5.3 revision and submodule, validates every
+branding overlay hash, and applies the files. The GitHub Actions recipe is
+based on the successful 0.1 recipe. The 0.2 modifications are not compiled
+or runtime-tested in the authoring environment.

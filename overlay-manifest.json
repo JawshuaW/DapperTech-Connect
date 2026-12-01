@@ -1,14 +1,16 @@
 {
-  "flutter/lib/common.dart": "4cc564f4d960fce0504ddebc1e339e0e2f0c03b9067ae313fa39dcf9518a20d8",
-  "flutter/lib/desktop/widgets/tabbar_widget.dart": "098aeddeb78138f9104c50cc9e909ce6b50d12f7f112a1fc223e0368f6fcd436",
-  "flutter/lib/desktop/pages/desktop_home_page.dart": "8f7ccb9c1f3b4125de4822fff728e4d3a8e1bd48e27b0c762a9222686b643935",
-  "flutter/lib/desktop/widgets/dappertech_support.dart": "f94f9cd3e265145c19bd33bfac0b7bf2db904b5c2ea157744afd454e45f9c56b",
+  "DAPPERTECH-MODIFICATIONS.md": "d232e4043c02be598b54983c1cccbd0dc195b0f27873c719d590fbfa527bc1a3",
   "flutter/assets/dappertech_icon.png": "0aeea9d65f7f1c0d62c405295bf399219836d77b85b1eca9f7fb04b0c4a9bc75",
   "flutter/assets/icon.png": "0aeea9d65f7f1c0d62c405295bf399219836d77b85b1eca9f7fb04b0c4a9bc75",
-  "res/icon.png": "0aeea9d65f7f1c0d62c405295bf399219836d77b85b1eca9f7fb04b0c4a9bc75",
-  "res/icon.ico": "080f211988013c2eee6cc3ba1950491b7b85ed167ed61efed8b0f820f4e57a66",
-  "flutter/windows/runner/resources/app_icon.ico": "080f211988013c2eee6cc3ba1950491b7b85ed167ed61efed8b0f820f4e57a66",
+  "flutter/lib/common.dart": "c82423b5245cbea76163014d6d69688e78a24604263672d24e01039811f50ac7",
+  "flutter/lib/desktop/pages/connection_page.dart": "0aa35a0e5321bee895d9ba103233e8bcccaf0187da0ca099f839be0babf3341a",
+  "flutter/lib/desktop/pages/desktop_home_page.dart": "a6796ab4b850905e2998be76266c6df44591248769f6168e6be06f40a7d19124",
+  "flutter/lib/desktop/widgets/dappertech_support.dart": "8ebd924aeb595fbe672a1f2959cdf949547b60c1752680d41c8d39fec9abb3f9",
+  "flutter/lib/desktop/widgets/tabbar_widget.dart": "098aeddeb78138f9104c50cc9e909ce6b50d12f7f112a1fc223e0368f6fcd436",
   "flutter/windows/runner/Runner.rc": "eee10644a95bf67487ca17ad92bc31c544f6730ce6f3653ee16918ceb07c9842",
-  "DAPPERTECH-MODIFICATIONS.md": "d3079b300b67330ddca7838d4367a72c6b64928450bb0f3478427d6e71afe534",
-  "libs/portable/Cargo.toml": "0bfb1a6de55f0e5badba98d41c7361adb3afd7ddd016ba69275cb1525d9f7f92"
+  "flutter/windows/runner/main.cpp": "9014a81957a1c1e039176bd98c9ce07f90f69f5ac002e3f98132dabb7728243c",
+  "flutter/windows/runner/resources/app_icon.ico": "080f211988013c2eee6cc3ba1950491b7b85ed167ed61efed8b0f820f4e57a66",
+  "libs/portable/Cargo.toml": "0bfb1a6de55f0e5badba98d41c7361adb3afd7ddd016ba69275cb1525d9f7f92",
+  "res/icon.ico": "080f211988013c2eee6cc3ba1950491b7b85ed167ed61efed8b0f820f4e57a66",
+  "res/icon.png": "0aeea9d65f7f1c0d62c405295bf399219836d77b85b1eca9f7fb04b0c4a9bc75"
 }

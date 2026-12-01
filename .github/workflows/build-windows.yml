@@ -24,6 +24,15 @@ jobs:
         with:
           channel: stable
           flutter-version: '3.22.3'
+      - name: Parse modified Dart sources
+        working-directory: upstream/flutter
+        run: >-
+          dart format --output=none
+          lib/common.dart
+          lib/desktop/pages/desktop_home_page.dart
+          lib/desktop/pages/connection_page.dart
+          lib/desktop/widgets/dappertech_support.dart
+          lib/desktop/widgets/tabbar_widget.dart
       - name: Generate Rust/Flutter bridge
         working-directory: upstream
         shell: bash
@@ -106,12 +115,12 @@ jobs:
           New-Item -ItemType Directory -Force ../dist | Out-Null
           Copy-Item LICENCE "$release/LICENCE"
           Copy-Item DAPPERTECH-MODIFICATIONS.md "$release/DAPPERTECH-MODIFICATIONS.md"
-          Compress-Archive -Path "$release/*" -DestinationPath ../dist/DapperTech-Connect-0.1-Windows-x64-Folder.zip
+          Compress-Archive -Path "$release/*" -DestinationPath ../dist/DapperTech-Connect-0.2-Windows-x64-Folder.zip
       - name: Upload folder edition
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: DapperTech-Connect-0.1-Windows-x64-Folder
-          path: dist/DapperTech-Connect-0.1-Windows-x64-Folder.zip
+          name: DapperTech-Connect-0.2-Windows-x64-Folder
+          path: dist/DapperTech-Connect-0.2-Windows-x64-Folder.zip
           if-no-files-found: error
       - name: Pack portable edition with upstream packer
         working-directory: upstream/libs/portable
@@ -121,14 +130,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Packer prerequisites failed' }
           python generate.py -f ../../flutter/build/windows/x64/runner/Release -o . -e ../../flutter/build/windows/x64/runner/Release/rustdesk.exe
           if ($LASTEXITCODE -ne 0) { throw 'Portable packaging failed' }
-          Copy-Item ../../target/release/rustdesk-portable-packer.exe ../../../dist/DapperTech-Connect-0.1-Portable.exe
-          $file = '../../../dist/DapperTech-Connect-0.1-Portable.exe'
+          Copy-Item ../../target/release/rustdesk-portable-packer.exe ../../../dist/DapperTech-Connect-0.2-Portable.exe
+          $file = '../../../dist/DapperTech-Connect-0.2-Portable.exe'
           (Get-FileHash $file -Algorithm SHA256).Hash | Set-Content ../../../dist/SHA256.txt
       - name: Upload portable edition
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: DapperTech-Connect-0.1-Portable-UNSIGNED
+          name: DapperTech-Connect-0.2-Portable-UNSIGNED
           path: |
-            dist/DapperTech-Connect-0.1-Portable.exe
+            dist/DapperTech-Connect-0.2-Portable.exe
             dist/SHA256.txt
           if-no-files-found: error
